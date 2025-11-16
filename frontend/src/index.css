@@ -1,0 +1,740 @@
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* --- Keyframes for Animated Background --- */
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* --- Global Styles & Resets --- */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  /* Animated Aurora Gradient Background */
+  background: linear-gradient(-45deg, #e0e7ff, #f3f4f6, #fde2e4, #f3f4f6);
+  background-size: 400% 400%;
+  animation: gradient-flow 15s ease infinite;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Utility Classes --- */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem;
+}
+
+/* --- App Component --- */
+.app {
+  min-height: 100vh;
+}
+
+/* --- Header Component (Frosted Glass) --- */
+.header {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4rem;
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 1rem;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.header-logo svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.5rem;
+  color: #2563eb;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-display-name {
+  color: #4b5563;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* --- Modern Gradient Button --- */
+.button-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(to right, #2563eb 0%, #3b82f6 50%, #2563eb 100%);
+  background-size: 200% auto;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2), 0 2px 4px -2px rgba(37, 99, 235, 0.1);
+}
+
+.button-primary:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 10px -3px rgba(37, 99, 235, 0.25), 0 4px 6px -2px rgba(37, 99, 235, 0.15);
+}
+
+.button-primary svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.25rem;
+  transition: transform 0.3s ease;
+}
+
+.button-primary:hover svg {
+  transform: rotate(90deg);
+}
+
+.button-primary:disabled {
+  background-image: none;
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- FilterBar Component --- */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1fr; /* Full width on mobile */
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* On tablet screens (matches BookList 2-col) */
+@media (min-width: 640px) {
+  .filter-bar {
+    grid-template-columns: 1fr 1fr; /* 2 columns */
+    align-items: flex-end;
+  }
+  .filter-group.search-group {
+    grid-column: 1 / -1; /* Search spans full width */
+  }
+}
+
+/* On laptop screens (matches BookList 3-col) */
+@media (min-width: 1024px) {
+  .filter-bar {
+    grid-template-columns: 2fr 1fr 1fr; /* Search (2fr), Status (1fr), Sort (1fr) */
+  }
+  .filter-group.search-group {
+    grid-column: auto; /* Reset column span */
+  }
+}
+
+/* --- THIS IS THE NEW FIX --- */
+/* On wide desktop screens (matches BookList 4-col) */
+@media (min-width: 1280px) {
+  .filter-bar {
+    grid-template-columns: 2fr 1fr 1fr; /* Re-set to 3 columns, but this will be overridden */
+    /* New 4-column layout */
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .filter-group.search-group {
+    /* Make search span 2 of the 4 columns */
+    grid-column: 1 / span 2;
+  }
+}
+/* --- END OF FIX --- */
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 0.35rem;
+}
+
+.filter-input, .filter-select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background-color: #fff;
+}
+
+.filter-input:focus, .filter-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+.search-input-wrapper {
+  position: relative;
+}
+
+.search-input {
+  padding-left: 2.5rem;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #9ca3af;
+}
+
+/* --- BookList Component --- */
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .book-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .book-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .book-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.book-list-empty {
+  text-align: center;
+  padding: 2.5rem;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 0.75rem;
+  border: 1px dashed #d1d5db;
+}
+
+.book-list-empty h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.book-list-empty p {
+  margin-top: 0.5rem;
+  color: #6b7280;
+}
+
+/* --- BookCard Component --- */
+.book-card {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.book-card-image-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.book-card-image {
+  width: 100%;
+  height: 18rem;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.book-card:hover .book-card-image {
+  transform: scale(1.05);
+}
+
+.book-card-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: white;
+  border-radius: 9999px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Status colors */
+.status-to-read { background-color: #3b82f6; } /* Blue */
+.status-reading { background-color: #f59e0b; } /* Amber */
+.status-finished { background-color: #10b981; } /* Green */
+
+.book-card-content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.book-card-content h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.book-card-content p {
+  margin: 0;
+  color: #4b5563;
+  margin-bottom: 0.25rem;
+}
+
+.book-card-content .book-year {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.book-card-content .book-description {
+  font-size: 0.875rem;
+  color: #374151;
+  flex-grow: 1;
+  margin-top: 0.75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;  
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 54px;
+}
+
+.book-card-rating {
+  display: flex;
+  color: #f59e0b;
+  margin-bottom: 0.75rem;
+}
+.star-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #d1d5db;
+}
+.star-icon.filled {
+  color: #f59e0b;
+}
+
+
+.book-card-actions {
+  margin-top: auto;
+  padding-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.button-icon {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 9999px;
+  background-color: #f3f4f6;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.button-icon:hover {
+  background-color: #e5e7eb;
+  transform: scale(1.1);
+}
+
+.button-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.button-icon.delete {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.button-icon.delete:hover {
+  background-color: #fecaca;
+  transform: scale(1.1);
+}
+
+/* --- ADD THESE STYLES FOR THE NEW BUTTON --- */
+.button-icon.wiki {
+  background-color: #dbeafe; /* Light blue */
+  color: #2563eb; /* Dark blue */
+  margin-right: auto; /* Pushes it to the far left */
+}
+
+.button-icon.wiki:hover {
+  background-color: #bfdbfe;
+  transform: scale(1.1);
+}
+/* --- END OF NEW STYLES --- */
+
+
+/* --- Spinner --- */
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 4rem auto;
+}
+.spinner {
+  animation: spin 1s linear infinite;
+  border-radius: 50%;
+  width: 3rem;
+  height: 3rem;
+  border-top: 3px solid #3b82f6;
+  border-bottom: 3px solid #3b82f6;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Modal & Auth Page (Glass Overlay) --- */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideDown {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideDown 0.3s ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.modal-content h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Auth Logo */
+.auth-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  background-color: #2563eb;
+  border-radius: 0.75rem;
+  margin: 0 auto 1.25rem auto;
+  color: white;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+.auth-logo svg {
+  width: 28px;
+  height: 28px;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group-flex {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-group-flex .form-group {
+  flex: 1;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 0.35rem;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.form-input:focus, .form-textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.form-note {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 0.5rem;
+}
+
+.form-error {
+  background-color: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.form-message {
+  background-color: #dbeafe;
+  border: 1px solid #93c5fd;
+  color: #1e40af;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.button-secondary {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background-color: #e5e7eb;
+  color: #374151;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.button-secondary:hover {
+  background-color: #d1d5db;
+  transform: translateY(-1px);
+}
+
+.button-secondary svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.25rem;
+}
+
+.button-link {
+  background: none;
+  border: none;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-right: auto;
+  transition: color 0.2s;
+}
+.button-link:hover {
+  text-decoration: underline;
+  color: #1d4ed8;
+}
+
+/* --- NEW: Toast Button Styles --- */
+.toast-button-confirm {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  margin-left: 0.75rem;
+  margin-right: 0.25rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.toast-button-cancel {
+  background-color: #6b7280;
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+.toast-button-confirm:hover {
+  background-color: #b91c1c;
+}
+.toast-button-cancel:hover {
+  background-color: #4b5563;
+}
+
+
+/* --- NEW: Load More Button & Message Styles --- */
+.load-more-container {
+  padding: 2rem 0;
+  text-align: center;
+}
+.load-more-button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+.end-of-list-message {
+  color: #6b7280;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* --- 2. Update Footer Styles --- */
+.footer {
+  width: 100%; /* Spans full width */
+  padding: 2.5rem 1rem 2rem 1rem;
+  text-align: center;
+  margin-top: 3rem; /* Add space above the footer */
+  background-color: rgba(255, 255, 255, 0.05); /* Subtle background */
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  color: #a1a1aa; /* Light gray text */
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.footer-links a {
+  color: #e4e4e7; /* Lighter text for links */
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: #ffffff; /* White on hover */
+}
+
+.footer-links span {
+  color: #71717a; /* Dim the bullet point */
+}
+
+.footer-built-with {
+  font-size: 0.875rem;
+  color: #71717a;
+  margin-top: 1.5rem;
+}
+/* --- End of Footer Styles --- */
